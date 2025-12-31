@@ -28,6 +28,35 @@ mod my_module {
 
     // TODO: Complete the function as described above.
     // pub fn transformer(input: ???) -> ??? { ??? }
+    // pub fn transformer(input: Vec<(String, Command)>) -> Vec<String> {
+    //     let mut result = Vec::new();
+    //
+    //     for (string, cmd) in input {
+    //         match cmd {
+    //             Command::Uppercase => result.push(string.to_uppercase()),
+    //             Command::Trim => result.push(string.trim().to_string()),
+    //             Command::Append(u) => {
+    //                 let mut s = string.clone();
+    //                 for _ in 0..u {
+    //                     s.insert_str(string.len(), "bar");
+    //                 }
+    //                 result.push(s);
+    //             }
+    //         }
+    //     }
+    //
+    //     result
+    // }
+    pub fn transformer(input: Vec<(String, Command)>) -> Vec<String> {
+        input
+            .into_iter()
+            .map(|(string, cmd)| match cmd {
+                Command::Uppercase => string.to_uppercase(),
+                Command::Trim => string.trim().to_string(),
+                Command::Append(n) => string + &"bar".repeat(n),
+            })
+            .collect()
+    }
 }
 
 fn main() {
@@ -39,6 +68,7 @@ mod tests {
     // TODO: What do we need to import to have `transformer` in scope?
     // use ???;
     use super::Command;
+    use super::my_module::transformer;
 
     #[test]
     fn it_works() {
